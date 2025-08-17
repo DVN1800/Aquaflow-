@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Remboursement - AquaFlow+</title>
+<link rel="icon" type="image/svg+xml" href="https://aquaflow.plus/favicon.svg">
+<link rel="apple-touch-icon" href="https://aquaflow.plus/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cookie.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 scrolled">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 7C3 6.44772 3.44772 6 4 6H20C20.5523 6 21 6.44772 21 7V8C21 9.10457 20.1046 10 19 10H5C3.89543 10 3 9.10457 3 8V7ZM6 12V21C6 21.5523 5.55228 22 5 22C4.44772 22 4 21.5523 4 21V12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12ZM11 12V18C11 18.5523 10.5523 19 10 19C9.44772 19 9 18.5523 9 18V12C9 11.4477 9.44772 11 10 11C10.5523 11 11 11.4477 11 12ZM16 12V15C16 15.5523 15.5523 16 15 16C14.4477 16 14 15.5523 14 15V12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM20 12V14C20 14.5523 19.5523 15 19 15C18.4477 15 18 14.5523 18 14V12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z"></path></svg>
+                <span class="text-2xl font-bold text-white">AquaFlow+</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="index.html#products" class="nav-link">Produits</a>
+                <a href="notre-histoire.html" class="nav-link">Notre Histoire</a>
+                <a href="suivre-ma-commande.html" class="nav-link">Ma Commande</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                
+            </nav>
+            <div class="flex items-center space-x-5">
+                 <div class="relative" id="lang-switcher" style="display: none;">
+                    <button id="lang-button" class="flex items-center space-x-2 text-white font-medium">
+                        <span id="lang-flag" class="flag-icon flag-icon-fr"></span>
+                        <span id="lang-text" class="hidden lg:inline">FR</span>
+                    </button>
+                    <ul id="lang-menu" class="absolute right-0 mt-2 w-24 bg-gray-800 rounded-lg shadow-xl py-1 hidden">
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="FR"><span class="flag-icon flag-icon-fr mr-2"></span>FR</a></li>
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="EN"><span class="flag-icon flag-icon-us mr-2"></span>EN</a></li>
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="NL"><span class="flag-icon flag-icon-nl mr-2"></span>NL</a></li>
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="DE"><span class="flag-icon flag-icon-de mr-2"></span>DE</a></li>
+                    </ul>
+                </div>
+                <div id="header-cart-wrapper" class="relative">
+                    <a href="panier.html" id="header-cart-icon" class="header-cart-container" aria-label="Voir le panier">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 lg:w-7 lg:h-7 header-cart-icon">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.25 10.5a.75.75 0 01.75-.75h6a.75.75 0 010 1.5h-6a.75.75 0 01-.75-.75z" />
+                        </svg>
+                        <span id="header-cart-count" class="cart-item-count hidden">0</span>
+                    </a>
+                    <div id="cart-hover-menu" class="cart-hover-menu">
+                        <div class="cart-hover-header">
+                            <h4 class="cart-hover-title">Mon Panier</h4>
+                        </div>
+                        <div id="cart-hover-items-container">
+                            </div>
+                        <div id="cart-hover-footer" class="hidden">
+                            <div class="subtotal-row">
+                                <span class="text-sm font-medium text-gray-300">Sous-total:</span>
+                                <span id="cart-hover-subtotal" class="font-semibold text-white">0,00€</span>
+                            </div>
+                            <a href="panier.html" class="btn-view-cart">Voir le panier & Payer</a>
+                            <div class="text-center mt-2">
+                                <button id="clear-cart-hover-btn" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors focus:outline-none">Vider le panier</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="mobile-menu-button" class="lg:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div id="mobile-menu" class="mobile-menu-container">
+        <button id="mobile-menu-close-button" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <nav class="flex flex-col items-center justify-center h-full py-8 overflow-y-auto">
+            <div class="text-center">
+                <a href="index.html" class="mobile-nav-link">Accueil</a>
+                <a href="index.html#products" class="mobile-nav-link">Produits</a>
+                <a href="notre-histoire.html" class="mobile-nav-link">Notre Histoire</a>
+                <a href="contact.html" class="mobile-nav-link">Contact</a>
+            </div>
+            <div class="mt-12 text-center">
+                 <h4 class="font-semibold text-cyan-400 tracking-wider uppercase mb-4">Réseaux Sociaux</h4>
+                 <div class="flex space-x-6 justify-center">
+                    <a href="#" class="social-link"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.7,21 8.12,21C16,21 20.33,14.46 20.33,8.84C20.33,8.63 20.33,8.42 20.32,8.21C21.17,7.63 21.88,6.87 22.46,6Z"></path></svg></a>
+                    <a href="#" class="social-link"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M17.5,8A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 17.5,5A1.5,1.5 0 0,1 19,6.5A1.5,1.5 0 0,1 17.5,8Z"></path></svg></a>
+                    <a href="#" class="social-link"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M8.5,18.5H6V11H8.5V18.5M7.25,9.75A1.5,1.5 0 1,1 8.75,8.25A1.5,1.5 0 0,1 7.25,9.75M18.5,18.5H16V14.25C16,13.19 15.81,12.31 14.75,12.31C13.69,12.31 13,13.09 13,14.25V18.5H10.5V11H13V12.25C13.4,11.5 14.2,10.75 15.5,10.75C17.5,10.75 18.5,12.12 18.5,14V18.5Z"></path></svg></a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main class="pt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 md:p-12 rounded-lg shadow-lg policy-content-card animate-section">
+                <div class="text-center mb-8 anim-child">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-800">Politique de Remboursement</h1>
+                    <p class="mt-2 text-sm text-gray-400">Dernière mise à jour : 7 juillet 2025</p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>1. Aperçu</h2>
+                    <p>Chez AquaFlow+, nous sommes fiers de la qualité de nos produits. Cette Politique de Remboursement décrit les termes et conditions pour les retours et les remboursements des achats effectués sur notre site web. Nous visons à rendre ce processus aussi clair et juste que possible pour nos clients au sein de l'Union Européenne.</p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>2. Droit de Rétractation (Période de Réflexion)</h2>
+                    <h3>2.1. Votre Droit d'Annuler</h3>
+                    <p>En tant que consommateur dans l'Espace Économique Européen (EEE), vous avez le droit de vous rétracter d'un contrat d'achat dans un délai de 14 jours sans donner de motif. Le délai de rétractation expire 14 jours après le jour où vous, ou un tiers autre que le transporteur et désigné par vous, prenez physiquement possession des biens.</p>
+                    <h3>2.2. Comment Exercer Votre Droit de Rétractation</h3>
+                    <p>Pour exercer votre droit de rétractation, vous devez nous informer de votre décision par une déclaration sans équivoque (par exemple, une lettre envoyée par la poste ou un e-mail) aux coordonnées ci-dessous. Vous pouvez utiliser le modèle de formulaire de rétractation fourni à l'annexe I(B) de la directive européenne sur les droits des consommateurs (2011/83/UE), mais ce n'est pas obligatoire.</p>
+                    <div class="policy-address-box">
+                        <p>
+                            <strong>AquaFlow+ Inc.</strong><br>
+                            À l'attention de : Département des Retours<br>
+                            Hughes Hallet,<br>
+                            SLM3143, Sliema<br>
+                            Malte<br>
+                            <strong>Email :</strong> <a href="mailto:info@aquaflow.plus">info@aquaflow.plus</a>
+                        </p>
+                    </div>
+                    <p>Pour respecter le délai de rétractation, il suffit que vous envoyiez votre communication concernant l'exercice du droit de rétractation avant l'expiration du délai de rétractation.</p>
+                    <h3>2.3. Effets de la Rétractation</h3>
+                    <p>Si vous vous rétractez de ce contrat, nous vous rembourserons tous les paiements reçus de votre part, y compris les frais de livraison (à l'exception des frais supplémentaires découlant de votre choix d'un type de livraison autre que le type de livraison standard le moins cher que nous proposons), sans retard excessif et, en tout état de cause, au plus tard 14 jours à compter du jour où nous sommes informés de votre décision de vous rétracter de ce contrat. Nous effectuerons ce remboursement en utilisant le même moyen de paiement que celui que vous avez utilisé pour la transaction initiale, sauf si vous en avez expressément convenu autrement ; en tout état de cause, vous n'encourrez aucun frais du fait de ce remboursement.</p>
+                    <p>Nous pouvons différer le remboursement jusqu'à ce que nous ayons reçu les biens ou que vous ayez fourni une preuve d'expédition des biens, la date retenue étant celle du premier de ces faits.</p>
+                    <p>Vous devrez renvoyer les biens ou nous les remettre, sans retard excessif et, en tout état de cause, au plus tard 14 jours à compter du jour où vous nous communiquez votre décision de vous rétracter du présent contrat. Le délai est respecté si vous renvoyez les biens avant l'expiration du délai de 14 jours.</p>
+                    <p>Vous devrez supporter les coûts directs du renvoi des marchandises.</p>
+                    <p>Votre responsabilité n'est engagée qu'à l'égard de la dépréciation des biens résultant de manipulations autres que celles nécessaires pour établir la nature, les caractéristiques et le bon fonctionnement de ces biens.</p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>3. Produits Endommagés ou Défectueux</h2>
+                    <p>Si vous recevez un produit endommagé pendant le transport ou défectueux, veuillez nous contacter immédiatement dès réception. Nous organiserons un remplacement ou un remboursement complet, y compris les frais d'expédition, une fois que nous aurons vérifié le dommage ou le défaut. Nous pourrons demander une preuve photographique du dommage ou du défaut.</p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>4. Exceptions au Droit de Rétractation</h2>
+                    <p>Le droit de rétractation ne s'applique pas aux contrats pour la fourniture de :
+                    <ul>
+                        <li>Biens susceptibles de se détériorer ou de se périmer rapidement.</li>
+                        <li>Biens scellés ne pouvant être renvoyés pour des raisons de protection de la santé ou d'hygiène et qui ont été descellés après la livraison.</li>
+                        <li>Biens qui, après avoir été livrés, et de par leur nature, sont mélangés de manière indissociable avec d'autres articles.</li>
+                        <li>Biens confectionnés selon vos spécifications ou nettement personnalisés.</li>
+                    </ul>
+                    </p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>5. Processus de Remboursement</h2>
+                    <p>Une fois votre retour reçu et inspecté, nous vous enverrons un e-mail pour vous informer que nous avons reçu votre article retourné. Nous vous informerons également de l'approbation ou du rejet de votre remboursement. S'il est approuvé, votre remboursement sera traité et un crédit sera automatiquement appliqué à votre mode de paiement original, dans un délai de 14 jours à compter de la date d'approbation.</p>
+                    <p>Veuillez noter que les frais d'expédition de l'achat initial ne sont pas remboursables, sauf en cas de produits endommagés ou défectueux.</p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>6. Remboursements en Retard ou Manquants</h2>
+                    <p>Si vous n'avez pas encore reçu de remboursement, vérifiez d'abord à nouveau votre compte bancaire. Contactez ensuite votre société de carte de crédit, cela peut prendre un certain temps avant que votre remboursement ne soit officiellement affiché. Ensuite, contactez votre banque. Il y a souvent un temps de traitement avant qu'un remboursement ne soit affiché. Si vous avez fait tout cela et que vous n'avez toujours pas reçu votre remboursement, veuillez nous contacter à <a href="mailto:info@aquaflow.plus">info@aquaflow.plus</a>.</p>
+                </div>
+
+                <div class="anim-child">
+                    <h2>7. Contactez-Nous</h2>
+                    <p>Pour toute question concernant notre Politique de Remboursement, veuillez nous contacter à :</p>
+                    <div class="policy-address-box">
+                        <p>
+                            <strong>AquaFlow+ Inc.</strong><br>
+                            À l'attention de : Département des Retours<br>
+                            Hughes Hallet, SLM3143, Sliema, Malte<br>
+                            <a href="mailto:info@aquaflow.plus">info@aquaflow.plus</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-200">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 text-center lg:text-left">
+            
+            <div class="lg:col-span-1">
+                <a href="#" class="flex items-center justify-center lg:justify-start space-x-2 mb-4">
+                   <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 7C3 6.44772 3.44772 6 4 6H20C20.5523 6 21 6.44772 21 7V8C21 9.10457 20.1046 10 19 10H5C3.89543 10 3 9.10457 3 8V7ZM6 12V21C6 21.5523 5.55228 22 5 22C4.44772 22 4 21.5523 4 21V12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12ZM11 12V18C11 18.5523 10.5523 19 10 19C9.44772 19 9 18.5523 9 18V12C9 11.4477 9.44772 11 10 11C10.5523 11 11 11.4477 11 12ZM16 12V15C16 15.5523 15.5523 16 15 16C14.4477 16 14 15.5523 14 15V12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM20 12V14C20 14.5523 19.5523 15 19 15C18.4477 15 18 14.5523 18 14V12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z"></path></svg>
+                    <span class="text-2xl font-bold text-white">AquaFlow+</span>
+                </a>
+                <p>Économisez jusqu'à 40% sur votre facture grâce à nos pommeaux de douche économiques et anti-calcaire.</p>
+            </div>
+            <div>
+                <h2 class="font-semibold text-white tracking-wider uppercase">Entreprise</h2>
+                <ul class="mt-4 space-y-2">
+                    <li><a href="notre-histoire.html" class="footer-link">Découvrez notre histoire</a></li>
+                    <li><a href="contact.html" class="footer-link">Nous contacter</a></li>
+                    <li><a href="suivre-ma-commande.html" class="footer-link">Suivi de commande</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-semibold text-white tracking-wider uppercase">Légal</h2>
+                <ul class="mt-4 space-y-2">
+                    <li><a href="politique-de-confidentialité.html" class="footer-link">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="footer-link">Conditions d'Utilisation</a></li>
+                    <li><a href="politique-de-remboursement.html" class="footer-link">Politique de Remboursement</a></li>
+                    <li><a href="expédition-et-livraison.html" class="footer-link">Expédition & Livraison</a></li>
+                    <li><a href="politique-de-cookies.html" class="footer-link">Politique de cookies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-semibold text-white tracking-wider uppercase">Connectez-vous</h2>
+                <div class="flex space-x-4 mt-4 justify-center lg:justify-start">
+                    <a href="https://www.instagram.com/aquaflowplus" target="_blank" rel="noopener" class="social-link" aria-label="Suivez-nous sur Instagram"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M17.5,8A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 17.5,5A1.5,1.5 0 0,1 19,6.5A1.5,1.5 0 0,1 17.5,8Z"></path></svg><span class="sr-only">AquaFlow+ sur Instagram</span></a>
+                    <a href="https://www.tiktok.com/@aquaflowplus" target="_blank" rel="noopener" class="social-link" aria-label="Suivez-nous sur TikTok"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.74-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="sr-only">AquaFlow+ sur TikTok</span></a>
+                    <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="social-link" aria-label="Contactez-nous sur WhatsApp"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.48 14.38c-.29.83-1.65 1.55-2.29 1.62-.57.06-1.29.06-1.92-.12-1-.29-2.22-.84-3.8-2.39-1.23-1.22-2.13-2.73-2.43-3.25-.3-.52-.02-1.1.23-1.48.21-.31.46-.48.71-.62.2-.12.42-.17.58-.17.16 0 .33 0 .46.03.35.08.54.49.62.67.11.26.17.56.12.86-.06.32-.19.63-.33.86-.15.22-.31.4-.43.51-.13.13-.26.26-.13.51s.52 1.01 1.12 1.59c.78.76 1.55 1.01 1.78 1.13.23.12.37.09.52-.06.18-.18.78-.9 1-1.15.21-.24.42-.26.68-.15.27.11 1.64.77 1.93.91.29.14.48.21.55.33.06.12.06.64-.23 1.47z"/></svg><span class="sr-only">Contact WhatsApp</span></a>
+                </div>
+                <div class="mt-4 flex flex-col items-center space-y-2 lg:items-start">
+                    <a href="mailto:info@aquaflow.plus" class="footer-link inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                        </svg>
+                        info@aquaflow.plus
+                    </a>
+                    <a href="tel:+35699650095" class="footer-link inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.518.759a11.03 11.03 0 006.364 6.364l.759-1.518a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                        </svg>
+                        +356 9965 0095
+                    </a>
+                    <div class="footer-link inline-flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 19l-4.95-5.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                        </svg>
+                        <div class="text-left">
+                            2B, Hughes Hallet<br>
+                            SLM3143, Malta
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-gray-700 flex flex-col-reverse md:flex-row justify-between items-center text-gray-400">
+            <p class="text-sm mt-3 md:mt-0">&copy; 2025 AquaFlow+ | Tous droits réservés.</p>
+            <div>
+                <div class="flex items-center justify-center md:justify-end space-x-2.5">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg" alt="Mastercard" class="h-5">
+                    <img src="https://aquaflow.plus/images/Bancontact-logo.svg" alt="Bancontact" class="h-6">
+                    <img src="https://aquaflow.b-cdn.net/images/cartebleu-logo.svg" alt="Carte Bancaire" class="h-5">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" class="h-5">
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <script src="cart-logic.js" defer></script>
+    <script src="cookie.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

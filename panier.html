@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Panier - AquaFlow+</title>
+<link rel="icon" type="image/svg+xml" href="https://aquaflow.plus/favicon.svg">
+<link rel="apple-touch-icon" href="https://aquaflow.plus/apple-touch-icon.png">
+    
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://www.paypal.com/sdk/js?client-id=AdjcjabxlOnNF7haLej7udtFt8La5m322waq1dkb5Pli-sDNgPrMq5JDOXGSbBTNGsgOMePfk0zc6iLb&currency=EUR"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cookie.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .recommendation-section {
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .recommendation-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+        .btn-add-recommendation {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            transition: all 0.3s ease;
+        }
+        .btn-add-recommendation:hover {
+            background-color: #e5e7eb;
+            transform: scale(1.05);
+        }
+        .discount-banner {
+            background-image: linear-gradient(to right, #0891b2, #06b6d4, #22d3ee);
+            transition: all 0.5s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding: 0;
+        }
+        .discount-banner.visible {
+            max-height: 200px; /* Adjust as needed */
+            opacity: 1;
+            padding: 1rem;
+        }
+        /* Ensure PayPal buttons are visible */
+        #paypal-button-container {
+            position: relative;
+            z-index: 10;
+        }
+        .promo-code-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem 0 0 0.375rem;
+            font-size: 0.875rem;
+            flex-grow: 1;
+        }
+        .promo-code-input:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+            outline: none;
+        }
+        .btn-apply-promo {
+            padding: 0.5rem 1rem;
+            border-radius: 0 0.375rem 0.375rem 0;
+            background-color: #374151;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: 1px solid #374151;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-apply-promo:hover {
+            background-color: #4b5563;
+        }
+        .promo-tag {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .promo-tag-remove {
+            margin-left: 0.5rem;
+            background: none;
+            border: none;
+            color: #0369a1;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .promo-tag-remove:hover {
+            color: #0284c7;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 scrolled">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 7C3 6.44772 3.44772 6 4 6H20C20.5523 6 21 6.44772 21 7V8C21 9.10457 20.1046 10 19 10H5C3.89543 10 3 9.10457 3 8V7ZM6 12V21C6 21.5523 5.55228 22 5 22C4.44772 22 4 21.5523 4 21V12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12ZM11 12V18C11 18.5523 10.5523 19 10 19C9.44772 19 9 18.5523 9 18V12C9 11.4477 9.44772 11 10 11C10.5523 11 11 11.4477 11 12ZM16 12V15C16 15.5523 15.5523 16 15 16C14.4477 16 14 15.5523 14 15V12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM20 12V14C20 14.5523 19.5523 15 19 15C18.4477 15 18 14.5523 18 14V12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z"></path></svg>
+                <span class="text-2xl font-bold text-white">AquaFlow+</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="index.html#products" class="nav-link">Produits</a>
+                <a href="notre-histoire.html" class="nav-link">Notre Histoire</a>
+                <a href="suivre-ma-commande.html" class="nav-link">Ma Commande</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                
+            </nav>
+            <div class="flex items-center space-x-5">
+                 <div class="relative" id="lang-switcher" style="display: none;">
+                    <button id="lang-button" class="flex items-center space-x-2 text-white font-medium">
+                        <span id="lang-flag" class="flag-icon flag-icon-fr"></span>
+                        <span id="lang-text" class="hidden lg:inline">FR</span>
+                    </button>
+                    <ul id="lang-menu" class="absolute right-0 mt-2 w-24 bg-gray-800 rounded-lg shadow-xl py-1 hidden">
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="FR"><span class="flag-icon flag-icon-fr mr-2"></span>FR</a></li>
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="EN"><span class="flag-icon flag-icon-us mr-2"></span>EN</a></li>
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="NL"><span class="flag-icon flag-icon-nl mr-2"></span>NL</a></li>
+                        <li><a href="#" class="lang-option flex items-center justify-center p-2 text-white hover:bg-gray-700" data-lang="DE"><span class="flag-icon flag-icon-de mr-2"></span>DE</a></li>
+                    </ul>
+                </div>
+                <div id="header-cart-wrapper" class="relative">
+                    <a href="panier.html" id="header-cart-icon" class="header-cart-container" aria-label="Voir le panier">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 lg:w-7 lg:h-7 header-cart-icon">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.25 10.5a.75.75 0 01.75-.75h6a.75.75 0 010 1.5h-6a.75.75 0 01-.75-.75z" />
+                        </svg>
+                        <span id="header-cart-count" class="cart-item-count hidden">0</span>
+                    </a>
+                    <div id="cart-hover-menu" class="cart-hover-menu">
+                        <div class="cart-hover-header">
+                            <h4 class="cart-hover-title">Mon Panier</h4>
+                        </div>
+                        <div id="cart-hover-items-container">
+                            </div>
+                        <div id="cart-hover-footer" class="hidden">
+                            <div class="subtotal-row">
+                                <span class="text-sm font-medium text-gray-300">Sous-total:</span>
+                                <span id="cart-hover-subtotal" class="font-semibold text-white">0,00€</span>
+                            </div>
+                            <a href="panier.html" class="btn-view-cart">Voir le panier & Payer</a>
+                            <div class="text-center mt-2">
+                                <button id="clear-cart-hover-btn" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors focus:outline-none">Vider le panier</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="mobile-menu-button" class="lg:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div id="mobile-menu" class="mobile-menu-container">
+        <button id="mobile-menu-close-button" aria-label="Sluit navigatiemenu" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <nav class="flex flex-col items-center justify-center h-full py-8 overflow-y-auto">
+            <div class="text-center">
+                <a href="index.html" class="mobile-nav-link">Accueil</a>
+                <a href="index.html#products" class="mobile-nav-link">Produits</a>
+                <a href="notre-histoire.html" class="mobile-nav-link">Notre Histoire</a>
+                <a href="suivre-ma-commande.html" class="mobile-nav-link">Suivre Commande</a>
+                <a href="contact.html" class="mobile-nav-link">Contact</a>
+            </div>
+            <div class="mt-12 text-center">
+                 <h3 class="font-semibold text-cyan-400 tracking-wider uppercase mb-4">Réseaux Sociaux</h3>
+                 <div class="flex space-x-6 justify-center">
+                    <a href="#" class="social-link" aria-label="Suivez-nous sur Instagram"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M17.5,8A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 17.5,5A1.5,1.5 0 0,1 19,6.5A1.5,1.5 0 0,1 17.5,8Z"></path></svg></a>
+                    <a href="#" class="social-link" aria-label="Suivez-nous sur TikTok"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.74-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+                    <a href="#" class="social-link" aria-label="Contactez-nous sur WhatsApp"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.48 14.38c-.29.83-1.65 1.55-2.29 1.62-.57.06-1.29.06-1.92-.12-1-.29-2.22-.84-3.8-2.39-1.23-1.22-2.13-2.73-2.43-3.25-.3-.52-.02-1.1.23-1.48.21-.31.46-.48.71-.62.2-.12.42-.17.58-.17.16 0 .33 0 .46.03.35.08.54.49.62.67.11.26.17.56.12.86-.06.32-.19.63-.33.86-.15.22-.31.4-.43.51-.13.13-.26.26-.13.51s.52 1.01 1.12 1.59c.78.76 1.55 1.01 1.78 1.13.23.12.37.09.52-.06.18-.18.78-.9 1-1.15.21-.24.42-.26.68-.15.27.11 1.64.77 1.93.91.29.14.48.21.55.33.06.12.06.64-.23 1.47z"/></svg></a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main class="pt-16">
+        <div class="bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 text-center">Votre Panier</h1>
+                
+                <div class="mt-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12 xl:gap-x-16">
+                    <section aria-labelledby="cart-heading" class="lg:col-span-7">
+                        <h2 id="cart-heading" class="sr-only">Articles dans votre panier</h2>
+
+                        <ul id="cart-items-list" role="list" class="divide-y divide-gray-200 border-t border-b border-gray-200">
+                            </ul>
+                        
+                        <div id="recommendation-section" class="mt-12 recommendation-section">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Vous pourriez aussi aimer...</h2>
+                            <div id="recommendation-list" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                </div>
+                        </div>
+
+                    </section>
+
+                    <section aria-labelledby="summary-heading" class="mt-16 rounded-lg bg-gray-100 px-4 py-6 sm:p-6 lg:col-span-5 lg:mt-0 lg:p-8">
+                        <h2 id="summary-heading" class="text-lg font-medium text-gray-900">Résumé de la commande</h2>
+
+                        <form id="promo-code-form" class="mt-6">
+                            <label for="promo-code-input" class="text-sm font-medium text-gray-700">Code promo</label>
+                            <div class="flex items-stretch mt-1">
+                                <input type="text" id="promo-code-input" class="promo-code-input" placeholder="Entrez le code">
+                                <button type="submit" class="btn-apply-promo">Appliquer</button>
+                            </div>
+                            <p id="promo-code-message" class="text-sm mt-2"></p>
+                        </form>
+                        <div id="applied-promos-container" class="mt-2"></div>
+
+                        <dl class="mt-6 space-y-4 border-t border-gray-200 pt-6">
+                            <div class="flex items-center justify-between">
+                                <dt class="text-sm text-gray-600">Sous-total</dt>
+                                <dd id="summary-subtotal" class="text-sm font-medium text-gray-900">0,00€</dd>
+                            </div>
+                            <div id="multi-item-discount-row" class="hidden items-center justify-between">
+                                <dt class="flex text-sm text-gray-600">
+                                    <span>Réduction (plusieurs articles)</span>
+                                </dt>
+                                <dd id="summary-multi-item-discount" class="text-sm font-medium text-green-600">-0,00€</dd>
+                            </div>
+                            <div id="promo-discount-row" class="hidden items-center justify-between">
+                                <dt class="flex text-sm text-gray-600">
+                                    <span class="promo-code-name">Réduction (Code Promo)</span>
+                                </dt>
+                                <dd class="summary-promo-discount text-sm font-medium text-green-600">-0,00€</dd>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-gray-200 pt-4">
+                                <dt class="flex items-center text-sm text-gray-600">
+                                    <span>Livraison</span>
+                                </dt>
+                                <dd class="text-sm font-medium text-green-600">Offerte</dd>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-gray-200 pt-4">
+                                <dt class="text-base font-medium text-gray-900">Total de la commande</dt>
+                                <dd id="summary-total" class="text-base font-medium text-gray-900">0,00€</dd>
+                            </div>
+                        </dl>
+                        
+                        <div id="encouragement-banner" class="discount-banner mt-6 rounded-lg text-white text-center">
+                            <p>Ajoutez un article de plus pour bénéficier de <strong>10% de réduction</strong></p>
+                        </div>
+                        <div id="discount-banner" class="discount-banner mt-6 rounded-lg text-white text-center">
+                            <p id="discount-banner-text" class="font-bold">🎉 Félicitations !</p>
+                        </div>
+
+                        <div class="mt-6">
+                            <p class="text-sm text-center text-gray-500 mb-4">Paiement sécurisé avec :</p>
+                            <div id="paypal-button-container" class="w-full">
+                                </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-200">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 text-center lg:text-left">
+            
+            <div class="lg:col-span-1">
+                <a href="#" class="flex items-center justify-center lg:justify-start space-x-2 mb-4">
+                   <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 7C3 6.44772 3.44772 6 4 6H20C20.5523 6 21 6.44772 21 7V8C21 9.10457 20.1046 10 19 10H5C3.89543 10 3 9.10457 3 8V7ZM6 12V21C6 21.5523 5.55228 22 5 22C4.44772 22 4 21.5523 4 21V12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12ZM11 12V18C11 18.5523 10.5523 19 10 19C9.44772 19 9 18.5523 9 18V12C9 11.4477 9.44772 11 10 11C10.5523 11 11 11.4477 11 12ZM16 12V15C16 15.5523 15.5523 16 15 16C14.4477 16 14 15.5523 14 15V12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM20 12V14C20 14.5523 19.5523 15 19 15C18.4477 15 18 14.5523 18 14V12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z"></path></svg>
+                    <span class="text-2xl font-bold text-white">AquaFlow+</span>
+                </a>
+                <p>Économisez jusqu'à 40% sur votre facture grâce à nos pommeaux de douche économiques et anti-calcaire.</p>
+            </div>
+            <div>
+                <h2 class="font-semibold text-white tracking-wider uppercase">Entreprise</h2>
+                <ul class="mt-4 space-y-2">
+                    <li><a href="notre-histoire.html" class="footer-link">Découvrez notre histoire</a></li>
+                    <li><a href="contact.html" class="footer-link">Nous contacter</a></li>
+                    <li><a href="suivre-ma-commande.html" class="footer-link">Suivi de commande</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-semibold text-white tracking-wider uppercase">Légal</h2>
+                <ul class="mt-4 space-y-2">
+                    <li><a href="politique-de-confidentialité.html" class="footer-link">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="footer-link">Conditions d'Utilisation</a></li>
+                    <li><a href="politique-de-remboursement.html" class="footer-link">Politique de Remboursement</a></li>
+                    <li><a href="expédition-et-livraison.html" class="footer-link">Expédition & Livraison</a></li>
+                    <li><a href="politique-de-cookies.html" class="footer-link">Politique de cookies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-semibold text-white tracking-wider uppercase">Connectez-vous</h2>
+                <div class="flex space-x-4 mt-4 justify-center lg:justify-start">
+                    <a href="https://www.instagram.com/aquaflowplus" target="_blank" rel="noopener" class="social-link" aria-label="Suivez-nous sur Instagram"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M17.5,8A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 17.5,5A1.5,1.5 0 0,1 19,6.5A1.5,1.5 0 0,1 17.5,8Z"></path></svg><span class="sr-only">AquaFlow+ sur Instagram</span></a>
+                    <a href="https://www.tiktok.com/@aquaflowplus" target="_blank" rel="noopener" class="social-link" aria-label="Suivez-nous sur TikTok"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.74-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="sr-only">AquaFlow+ sur TikTok</span></a>
+                    <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="social-link" aria-label="Contactez-nous sur WhatsApp"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.48 14.38c-.29.83-1.65 1.55-2.29 1.62-.57.06-1.29.06-1.92-.12-1-.29-2.22-.84-3.8-2.39-1.23-1.22-2.13-2.73-2.43-3.25-.3-.52-.02-1.1.23-1.48.21-.31.46-.48.71-.62.2-.12.42-.17.58-.17.16 0 .33 0 .46.03.35.08.54.49.62.67.11.26.17.56.12.86-.06.32-.19.63-.33.86-.15.22-.31.4-.43.51-.13.13-.26.26-.13.51s.52 1.01 1.12 1.59c.78.76 1.55 1.01 1.78 1.13.23.12.37.09.52-.06.18-.18.78-.9 1-1.15.21-.24.42-.26.68-.15.27.11 1.64.77 1.93.91.29.14.48.21.55.33.06.12.06.64-.23 1.47z"/></svg><span class="sr-only">Contact WhatsApp</span></a>
+                </div>
+                <div class="mt-4 flex flex-col items-center space-y-2 lg:items-start">
+                    <a href="mailto:info@aquaflow.plus" class="footer-link inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                        </svg>
+                        info@aquaflow.plus
+                    </a>
+                    <a href="tel:+35699650095" class="footer-link inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.518.759a11.03 11.03 0 006.364 6.364l.759-1.518a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                        </svg>
+                        +356 9965 0095
+                    </a>
+                    <div class="footer-link inline-flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 19l-4.95-5.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                        </svg>
+                        <div class="text-left">
+                            2B, Hughes Hallet<br>
+                            SLM3143, Malta
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-gray-700 flex flex-col-reverse md:flex-row justify-between items-center text-gray-400">
+            <p class="text-sm mt-3 md:mt-0">&copy; 2025 AquaFlow+ | Tous droits réservés.</p>
+            <div>
+                <div class="flex items-center justify-center md:justify-end space-x-2.5">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg" alt="Mastercard" class="h-5">
+                    <img src="https://aquaflow.plus/images/Bancontact-logo.svg" alt="Bancontact" class="h-6">
+                    <img src="https://aquaflow.b-cdn.net/images/cartebleu-logo.svg" alt="Carte Bancaire" class="h-5">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" class="h-5">
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="cart-logic.js" defer></script>
+    <script src="cookie.js" defer></script>
+    <script src="script.js" defer></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const cartItemsList = document.getElementById('cart-items-list');
+            const recommendationList = document.getElementById('recommendation-list');
+            const recommendationSection = document.getElementById('recommendation-section');
+            
+            // Summary elements
+            const summarySubtotal = document.getElementById('summary-subtotal');
+            const summaryTotal = document.getElementById('summary-total');
+
+            // Promo code elements
+            const promoForm = document.getElementById('promo-code-form');
+            const promoInput = document.getElementById('promo-code-input');
+            const promoMessage = document.getElementById('promo-code-message');
+            const appliedPromosContainer = document.getElementById('applied-promos-container');
+            const promoDiscountRow = document.getElementById('promo-discount-row');
+            const summaryPromoDiscount = promoDiscountRow.querySelector('.summary-promo-discount');
+            const promoCodeNameSpan = promoDiscountRow.querySelector('.promo-code-name');
+
+            // Discount elements
+            const multiItemDiscountRow = document.getElementById('multi-item-discount-row');
+            const summaryMultiItemDiscount = document.getElementById('summary-multi-item-discount');
+            const discountBanner = document.getElementById('discount-banner');
+            const discountBannerText = document.getElementById('discount-banner-text');
+            const encouragementBanner = document.getElementById('encouragement-banner');
+
+            const PROMO_CODES = {
+                "NEWSLETTERPROMO": 0.10, // 10%
+                "VIPPROMO": 0.25         // 25%
+            };
+            
+            function getAppliedPromoCodes() {
+                return JSON.parse(sessionStorage.getItem('appliedPromoCodes')) || [];
+            }
+
+            function saveAppliedPromoCodes(codes) {
+                sessionStorage.setItem('appliedPromoCodes', JSON.stringify(codes));
+            }
+
+            // --- LISTEN FOR GLOBAL CART UPDATES ---
+            window.addEventListener('cartUpdated', renderCartPage);
+
+            // --- PROMO CODE FORM SUBMISSION ---
+            promoForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = promoInput.value.trim().toUpperCase();
+                let appliedCodes = getAppliedPromoCodes();
+
+                if (PROMO_CODES[code]) {
+                    if (!appliedCodes.includes(code)) {
+                        appliedCodes.push(code);
+                        saveAppliedPromoCodes(appliedCodes);
+                        promoMessage.textContent = `Code "${code}" appliqué !`;
+                        promoMessage.className = 'text-sm text-green-600 mt-2';
+                    } else {
+                        promoMessage.textContent = 'Ce code a déjà été appliqué.';
+                        promoMessage.className = 'text-sm text-yellow-600 mt-2';
+                    }
+                } else {
+                    promoMessage.textContent = 'Code promo invalide.';
+                    promoMessage.className = 'text-sm text-red-600 mt-2';
+                }
+                promoInput.value = '';
+                updateSummary();
+            });
+            
+            // --- REMOVE APPLIED PROMO CODE ---
+            appliedPromosContainer.addEventListener('click', (e) => {
+                if (e.target.matches('.promo-tag-remove')) {
+                    const codeToRemove = e.target.dataset.code;
+                    let appliedCodes = getAppliedPromoCodes();
+                    appliedCodes = appliedCodes.filter(code => code !== codeToRemove);
+                    saveAppliedPromoCodes(appliedCodes);
+                    updateSummary();
+                }
+            });
+
+            // --- EVENT DELEGATION FOR CART ACTIONS ---
+            cartItemsList.addEventListener('click', (e) => {
+                if (e.target.closest('.remove-item-btn')) {
+                    const idToRemove = e.target.closest('.remove-item-btn').dataset.id;
+                    let cart = getCart();
+                    cart = cart.filter(item => item.cartId !== idToRemove);
+                    saveCart(cart);
+                } else if (e.target.matches('.cart-color-swatch:not(.active)')) {
+                    const swatch = e.target;
+                    const originalCartId = swatch.closest('[data-item-id]').dataset.itemId;
+                    const newColor = swatch.dataset.color;
+                    let cart = getCart();
+                    const originalItem = cart.find(item => item.cartId === originalCartId);
+                    if (!originalItem) return;
+                    const { id: productId, quantity } = originalItem;
+                    const newCart = cart.filter(item => item.cartId !== originalCartId);
+                    saveCart(newCart);
+                    addToCart(productId, quantity, newColor);
+                }
+            });
+
+            cartItemsList.addEventListener('change', (e) => {
+                if (e.target.matches('.cart-item-quantity')) {
+                    const idToUpdate = e.target.dataset.id;
+                    const newQuantity = parseInt(e.target.value, 10);
+                    let cart = getCart();
+                    const itemInCart = cart.find(item => item.cartId === idToUpdate);
+                    if (itemInCart) itemInCart.quantity = newQuantity;
+                    saveCart(cart);
+                }
+            });
+            
+            recommendationList.addEventListener('click', (e) => {
+                const addBtn = e.target.closest('.add-recommendation-btn');
+                if (addBtn) {
+                    addToCart(addBtn.dataset.id);
+                }
+            });
+
+            function getColorHex(colorName) {
+                const colorMap = {
+                    'Bleu': '#3b82f6', 'Rouge': '#ef4444', 'Argent': '#d1d5db', 'Violet': '#8b5cf6',
+                    'Noir': '#111827',
+                    'Blanc': '#ffffff', 'Rose': '#f472b6', 'Jaune': '#fbbf24', 'Gris': '#6b7280'
+                };
+                return colorMap[colorName] || '#000000';
+            }
+
+            function renderCartPage() {
+                const cart = getCart();
+                cartItemsList.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsList.innerHTML = '<p class="py-6 text-gray-500">Votre panier est vide.</p>';
+                    document.getElementById('paypal-button-container').style.display = 'none';
+                    recommendationSection.style.display = 'none';
+                    document.querySelector('[aria-labelledby="summary-heading"]').style.display = 'none';
+                    // Clear promo codes when cart is empty
+                    saveAppliedPromoCodes([]);
+                    // Clear the promo message text as well
+                    promoMessage.textContent = '';
+                    promoMessage.className = 'text-sm mt-2';
+                } else {
+                    document.querySelector('[aria-labelledby="summary-heading"]').style.display = 'block';
+                    document.getElementById('paypal-button-container').style.display = 'block';
+                    cart.forEach(item => {
+                        const productData = allProducts[item.id];
+                        const colorSwatchesHtml = Object.keys(productData.variants).map(colorName => {
+                            const isActive = colorName === item.color;
+                            return `<button type="button" title="${colorName}" 
+                                class="cart-color-swatch h-5 w-5 rounded-full border border-gray-400 transition-transform duration-150 ${isActive ? 'ring-2 ring-cyan-600 ring-offset-1 scale-110' : 'hover:scale-110'}"
+                                style="background-color: ${getColorHex(colorName)};"
+                                data-color="${colorName}"></button>`;
+                        }).join('');
+
+                        const li = document.createElement('li');
+                        li.className = 'flex py-6 sm:py-10';
+                        li.innerHTML = `
+                            <div class="flex-shrink-0">
+                                <img src="${item.image}" alt="${item.name}" class="w-24 h-24 rounded-md object-cover object-center sm:w-48 sm:h-48">
+                            </div>
+                            <div class="ml-4 flex flex-1 flex-col justify-between sm:ml-6">
+                                <div class="relative pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0">
+                                    <div>
+                                        <h3 class="text-sm"><a href="${item.page}" class="font-medium text-gray-700 hover:text-gray-800">${item.name}</a></h3>
+                                        <p class="mt-1 flex text-sm text-gray-500">${item.color}</p>
+                                        <div class="mt-3 flex items-center space-x-2" data-item-id="${item.cartId}">${colorSwatchesHtml}</div>
+                                    </div>
+                                    <div class="mt-4 sm:mt-0 sm:pr-9">
+                                        <p class="text-left font-medium text-gray-900 sm:text-right">${item.price.toFixed(2)}€</p>
+                                        <label for="quantity-${item.cartId}" class="sr-only">Quantité, ${item.name}</label>
+                                        <select id="quantity-${item.cartId}" data-id="${item.cartId}" class="cart-item-quantity float-right mt-2 max-w-full rounded-md border border-gray-300 py-1.5 text-left text-base font-medium leading-5 text-gray-700 shadow-sm focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 sm:text-sm">
+                                            ${[1,2,3,4,5].map(q => `<option value="${q}" ${item.quantity === q ? 'selected' : ''}>${q}</option>`).join('')}
+                                        </select>
+                                        <div class="absolute top-0 right-0">
+                                            <button type="button" data-id="${item.cartId}" class="remove-item-btn -m-2 inline-flex p-2 text-gray-400 hover:text-gray-500">
+                                                <span class="sr-only">Retirer</span>
+                                                <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" /></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        cartItemsList.appendChild(li);
+                    });
+                }
+                updateSummary();
+                renderRecommendations();
+            }
+
+            function renderRecommendations() {
+                const cart = getCart();
+                recommendationList.innerHTML = '';
+                const productIdsInCart = [...new Set(cart.map(item => item.id))];
+                const recommendations = Object.values(allProducts).filter(p => !productIdsInCart.includes(p.id));
+
+                if (recommendations.length > 0) {
+                    recommendationSection.style.display = 'block';
+                    recommendations.forEach(rec => {
+                        const div = document.createElement('div');
+                        div.className = 'recommendation-card flex items-center gap-4 bg-white p-4 rounded-lg border border-gray-200';
+                        const defaultVariantImage = rec.variants[rec.defaultVariant].image;
+                        div.innerHTML = `
+                            <img src="${defaultVariantImage}" alt="${rec.name}" class="w-20 h-20 rounded-md object-cover">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-800">${rec.name}</h4>
+                                <p class="text-sm text-gray-600">${rec.price.toFixed(2)}€</p>
+                            </div>
+                            <button data-id="${rec.id}" class="add-recommendation-btn btn-add-recommendation font-bold py-2 px-4 rounded-full text-sm">Ajouter</button>
+                        `;
+                        recommendationList.appendChild(div);
+                    });
+                } else {
+                    recommendationSection.style.display = 'none';
+                }
+            }
+
+            function updateSummary() {
+                const cart = getCart();
+                const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+                const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+                
+                // Reset banners and discount rows
+                encouragementBanner.classList.remove('visible');
+                discountBanner.classList.remove('visible');
+                multiItemDiscountRow.classList.add('hidden');
+                promoDiscountRow.classList.add('hidden');
+                appliedPromosContainer.innerHTML = '';
+
+                let multiItemDiscountRate = 0;
+                let promoDiscountRate = 0;
+                
+                if (totalItems >= 2) {
+                    multiItemDiscountRate = 0.10;
+                } else if (totalItems === 1) {
+                    encouragementBanner.classList.add('visible');
+                }
+
+                const appliedCodes = getAppliedPromoCodes();
+                if (appliedCodes.length > 0) {
+                    appliedCodes.forEach(code => {
+                        promoDiscountRate += PROMO_CODES[code] || 0;
+                        const tag = document.createElement('span');
+                        tag.className = 'promo-tag';
+                        tag.innerHTML = `${code} <button class="promo-tag-remove" data-code="${code}">&times;</button>`;
+                        appliedPromosContainer.appendChild(tag);
+                    });
+                }
+                
+                const totalDiscountRate = multiItemDiscountRate + promoDiscountRate;
+                const multiItemDiscountAmount = subtotal * multiItemDiscountRate;
+                const promoDiscountAmount = subtotal * promoDiscountRate;
+                const totalDiscountAmount = multiItemDiscountAmount + promoDiscountAmount;
+                const finalTotal = subtotal - totalDiscountAmount;
+
+                summarySubtotal.textContent = `${subtotal.toFixed(2)}€`;
+
+                if (multiItemDiscountRate > 0) {
+                    summaryMultiItemDiscount.textContent = `-${multiItemDiscountAmount.toFixed(2)}€`;
+                    multiItemDiscountRow.classList.remove('hidden');
+                }
+
+                if (promoDiscountRate > 0) {
+                    promoCodeNameSpan.textContent = `Réduction (Codes Promo)`;
+                    summaryPromoDiscount.textContent = `-${promoDiscountAmount.toFixed(2)}€`;
+                    promoDiscountRow.classList.remove('hidden');
+                }
+
+                if (totalDiscountRate > 0) {
+                    discountBannerText.textContent = `🎉 Félicitations ! Vous bénéficiez de ${(totalDiscountRate * 100).toFixed(0)}% de réduction totale!`;
+                    discountBanner.classList.add('visible');
+                }
+                
+                summaryTotal.textContent = `${finalTotal.toFixed(2)}€`;
+                renderPayPalButtons(finalTotal);
+            }
+            
+            function renderPayPalButtons(totalAmount) {
+                const container = document.getElementById('paypal-button-container');
+                if (typeof paypal === 'undefined') {
+                    if (container) container.innerHTML = '<p class="text-center text-red-600">Le module de paiement n\'a pas pu être chargé.</p>';
+                    return;
+                }
+                container.innerHTML = '';
+                if (totalAmount <= 0) return;
+
+                paypal.Buttons({
+                    createOrder: (data, actions) => actions.order.create({
+                        purchase_units: [{ amount: { value: totalAmount.toFixed(2), currency_code: 'EUR' } }]
+                    }),
+                    onApprove: (data, actions) => actions.order.capture().then(details => {
+                        alert('Transaction complétée par ' + details.payer.name.given_name);
+                        saveAppliedPromoCodes([]);
+                        saveCart([]);
+                    }),
+                    onError: (err) => {
+                        console.error('PayPal Error:', err);
+                        alert('Une erreur est survenue durant le paiement. Veuillez réessayer.');
+                    }
+                }).render('#paypal-button-container');
+            }
+
+            renderCartPage();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurapan - Handpans et Kalimbas pour la Méditation et la Créativité</title>
+    <link rel="icon" type="image/svg+xml" href="https://aurapan.com/favicon.svg">
+    <link rel="apple-touch-icon" href="https://aurapan.com/apple-touch-icon.png">
+    
+    <meta name="description" content="Aurapan - Boutique spécialisée en handpans et kalimbas pour la méditation, le yoga et la relaxation. Instruments intuitifs conçus pour favoriser la détente et la créativité.">
+    <link rel="preload" as="image" href="https://aurapan.com/images/handpan-hero-image.webp" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cookie.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body class="home-page">
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-1.5 14c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-white">Aurapan</span>
+                </a>
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#products" class="nav-link">Produits</a>
+                    <a href="notre-histoire.html" class="nav-link">Notre Histoire</a>
+                    <a href="suivre-ma-commande.html" class="nav-link">Suivre Commande</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-5">
+                    <div class="relative hidden" id="lang-switcher">
+                        <button id="lang-button" aria-label="Changer de langue" class="flex items-center space-x-2 text-white font-medium">
+                            <span id="lang-flag" class="flag-icon flag-icon-fr"></span>
+                            <span id="lang-text" class="hidden lg:inline">FR</span>
+                        </button>
+                    </div>
+                    <div id="header-cart-wrapper" class="relative">
+                        <a href="panier.html" id="header-cart-icon" class="header-cart-container" aria-label="Voir le panier">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 lg:w-7 lg:h-7 header-cart-icon">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.25 10.5a.75.75 0 01.75-.75h6a.75.75 0 010 1.5h-6a.75.75 0 01-.75-.75z" />
+                            </svg>
+                            <span id="header-cart-count" class="cart-item-count hidden">0</span>
+                            <span class="sr-only">Voir le panier</span>
+                        </a>
+                        <div id="cart-hover-menu" class="cart-hover-menu">
+                            <div class="cart-hover-header">
+                                <div class="cart-hover-title">Mon Panier</div>
+                            </div>
+                            <div id="cart-hover-items-container">
+                            </div>
+                            <div id="cart-hover-footer" class="hidden">
+                                <div class="subtotal-row">
+                                    <span class="text-sm font-medium text-gray-300">Sous-total:</span>
+                                    <span id="cart-hover-subtotal" class="font-semibold text-white">0,00€</span>
+                                </div>
+                                <a href="panier.html" class="btn-view-cart">Voir le panier & Payer</a>
+                                <div class="text-center mt-2">
+                                    <button id="clear-cart-hover-btn" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors focus:outline-none">Vider le panier</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="mobile-menu-button" class="lg:hidden text-white" aria-label="Ouvrir le menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu-container">
+        <button id="mobile-menu-close-button" aria-label="Fermer le menu" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <nav class="flex flex-col items-center justify-center h-full py-8 overflow-y-auto">
+            <div class="text-center">
+                <a href="index.html" class="mobile-nav-link">Accueil</a>
+                <a href="#products" class="mobile-nav-link">Produits</a>
+                <a href="notre-histoire.html" class="mobile-nav-link">Notre Histoire</a>
+                <a href="suivre-ma-commande.html" class="mobile-nav-link">Suivre Commande</a>
+                <a href="contact.html" class="mobile-nav-link">Contact</a>
+            </div>
+            <div class="mt-12 text-center">
+                 <div class="font-semibold text-cyan-400 tracking-wider uppercase mb-4">Réseaux Sociaux</div>
+                 <div class="flex space-x-6 justify-center">
+                    <a href="https://www.instagram.com/aurapan" target="_blank" rel="noopener" class="social-link" aria-label="Visitez notre page Instagram"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M17.5,8A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 17.5,5A1.5,1.5 0 0,1 19,6.5A1.5,1.5 0 0,1 17.5,8Z"></path></svg><span class="sr-only">Instagram</span></a>
+                    <a href="https://www.tiktok.com/@aurapan" target="_blank" rel="noopener" class="social-link" aria-label="Découvrez-nous sur TikTok"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.74-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="sr-only">TikTok</span></a>
+                    <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="social-link" aria-label="Discutez avec nous sur WhatsApp"><svg fill="currentColor" class="w-8 h-8" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.48 14.38c-.29.83-1.65 1.55-2.29 1.62-.57.06-1.29.06-1.92-.12-1-.29-2.22-.84-3.8-2.39-1.23-1.22-2.13-2.73-2.43-3.25-.3-.52-.02-1.1.23-1.48.21-.31.46-.48.71-.62.2-.12.42-.17.58-.17.16 0 .33 0 .46.03.35.08.54.49.62.67.11.26.17.56.12.86-.06.32-.19.63-.33.86-.15.22-.31.4-.43.51-.13.13-.26.26-.13.51s.52 1.01 1.12 1.59c.78.76 1.55 1.01 1.78 1.13.23.12.37.09.52-.06.18-.18.78-.9 1-1.15.21-.24.42-.26.68-.15.27.11 1.64.77 1.93.91.29.14.48.21.55.33.06.12.06.64-.23 1.47z"/></svg><span class="sr-only">WhatsApp</span></a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <section id="home" class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden bg-black">
+        <div class="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+        
+        <video autoplay loop muted playsinline poster="https://aurapan.com/images/handpan-hero-image.webp" class="absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none -translate-x-1/2 -translate-y-1/2 z-0">
+            <source src="https://aquaflow.b-cdn.net/videos/Handpan_video.mp4" type="video/mp4">
+            <span>Votre navigateur ne supporte pas la balise vidéo.</span>
+        </video>
+        <div class="z-20 p-4">
+            <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 animate-premium-fade-in anim-delay-200">Handpans & Kalimbas <br> pour la Méditation et la Créativité</h1>
+            <p class="text-sm md:text-xl max-w-3xl mx-auto mb-8 text-gray-200 animate-premium-fade-in anim-delay-400">Instruments intuitifs conçus pour favoriser la détente, la créativité et la reconnexion à soi.</p>
+            <a href="#products" class="btn-primary text-xs py-2 px-5 md:text-base md:py-[14px] md:px-8 animate-premium-fade-in anim-delay-600">Découvrir Nos Instruments</a>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 bg-gray-50 animate-section">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 anim-child">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Pourquoi Choisir Aurapan ?</h2>
+                <p class="mt-4 text-lg text-gray-600">Une qualité sonore et une harmonie inégalées à chaque note.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card anim-child">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l.34.29C16.23 6.48 20.5 9.5 20.5 14c0 3.07-1.93 5.42-5 5.91V21h-7v-1.09c-3.07-.49-5-2.84-5-5.91 0-4.5 4.27-7.52 8.16-11.02L12 2.69zM12 21v-2"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mt-4">Accordage Professionnel</h3>
+                    <p class="text-gray-500 mt-2">Nos instruments sont accordés à la main pour garantir une justesse parfaite, au choix en 440Hz ou 432Hz pour une harmonie optimale.</p>
+                </div>
+                <div class="feature-card anim-child">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mt-4">Accessible à Tous</h3>
+                    <p class="text-gray-500 mt-2">Aucune connaissance musicale requise. Nos instruments sont conçus pour être joués intuitivement, avec les mains ou les pouces.</p>
+                </div>
+                <div class="feature-card anim-child">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m10 14-2 2 2 2"/><path d="m14 14 2 2-2 2"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mt-4">Matériaux Premium</h3>
+                    <p class="text-gray-500 mt-2">Fabriqué en acier inoxydable de première qualité pour les handpans et en bois massif pour les kalimbas, pour une durabilité et une sonorité exceptionnelles.</p>
+                </div>
+                <div class="feature-card anim-child">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16.5V12a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1-5 0Z"/><path d="M12 7.5V12"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mt-4">Son Enveloppant</h3>
+                    <p class="text-gray-500 mt-2">Les handpans produisent des sons profonds et enveloppants, propices à la méditation, au yoga ou aux explorations sonores.</p>
+                </div>
+                <div class="feature-card anim-child">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.71.71a5.4 5.4 0 0 0 0 7.65l.71.71a5.4 5.4 0 0 0 7.65 0l4.24-4.24a5.4 5.4 0 0 0 0-7.65l-2.12-2.12zM6.34 17.66l.71.71a5.4 5.4 0 0 0 7.65 0l.71-.71m-8.36-8.36a5.4 5.4 0 0 0 0 7.65L12 17.66"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mt-4">Housse de Transport</h3>
+                    <p class="text-gray-500 mt-2">Chaque instrument est livré avec sa housse de protection pour un transport et un stockage en toute sécurité.</p>
+                </div>
+                <div class="feature-card anim-child">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v.01"/><path d="M15.06 9.34v.01"/><path d="M8.94 9.34v.01"/><path d="M17.66 12v.01"/><path d="M6.34 12v.01"/><path d="M15.06 14.66v.01"/><path d="M8.94 14.66v.01"/><path d="M12 17.5v.01"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mt-4">Guide d'Accordage</h3>
+                    <p class="text-gray-500 mt-2">Nos kalimbas sont livrés avec un marteau d'accordage et un guide simple pour maintenir votre instrument parfaitement accordé.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-20 bg-white animate-section">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 anim-child">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Notre Collection d'Instruments</h2>
+                <p class="mt-4 text-lg text-gray-600">Conçu pour la perfection sonore, pensé pour votre bien-être.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="product-card anim-child" data-product-id="p1">
+                    <div class="card-content-wrapper">
+                        <div class="product-image">
+                            <img class="img-default" loading="lazy" src="https://aquaflow.b-cdn.net/handpan/11.png" alt="Handpan 9 Notes">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-800">Handpan 9 Notes</h3>
+                            <p class="text-gray-500 mt-2 flex-grow">Instrument minimaliste, idéal pour débuter ou méditer.</p>
+                            <div class="color-selector-container">
+                                <div class="color-swatches">
+                                    <button class="color-swatch active" style="background-color: #d1d5db;" data-color="Argent" title="Argent" data-image-src="https://aurapan.com/images/handpan-9-notes.webp"></button>
+                                    <button class="color-swatch" style="background-color: #f59e0b;" data-color="Doré" title="Doré" data-image-src="https://aurapan.com/images/handpan-9-notes-gold.webp"></button>
+                                    <button class="color-swatch" style="background-color: #111827;" data-color="Noir" title="Noir" data-image-src="https://aurapan.com/images/handpan-9-notes-black.webp"></button>
+                                </div>
+                            </div>
+                            <div class="product-card-footer">
+                                <div class="price-container">
+                                    <div class="price-display">
+                                        <span class="original-price">899,99€</span>
+                                        <span class="current-price">699,99€</span>
+                                    </div>
+                                    <div class="shipping-and-cart">
+                                        <span class="shipping-tag">Livraison Offerte</span>
+                                        <button class="btn-add-to-cart-icon" title="Ajouter au panier" aria-label="Ajouter au panier">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn btn-gradient btn-buy-now">Acheter Maintenant</button>
+                                    <a href="handpan-9-notes.html" class="btn btn-outline">Voir le Handpan 9 Notes</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card best-seller anim-child" data-product-id="p2">
+                    <div class="absolute top-0 right-0 bg-cyan-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-bl-lg rounded-tr-md z-10">
+                        Meilleure Vente
+                    </div>
+                    <div class="card-content-wrapper">
+                        <div class="product-image">
+                            <img class="img-default" loading="lazy" src="https://aquaflow.b-cdn.net/handpan/111.png" alt="Handpan 10 Notes">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-800">Handpan 10 Notes</h3>
+                            <p class="text-gray-500 mt-2 flex-grow">Offre plus de possibilités harmoniques pour une pratique riche et expressive.</p>
+                            <div class="color-selector-container">
+                                <div class="color-swatches">
+                                    <button class="color-swatch active" style="background-color: #d1d5db;" data-color="Argent" title="Argent" data-image-src="https://aurapan.com/images/handpan-10-notes.webp"></button>
+                                    <button class="color-swatch" style="background-color: #f59e0b;" data-color="Doré" title="Doré" data-image-src="https://aurapan.com/images/handpan-10-notes-gold.webp"></button>
+                                    <button class="color-swatch" style="background-color: #3b82f6;" data-color="Bleu" title="Bleu" data-image-src="https://aurapan.com/images/handpan-10-notes-blue.webp"></button>
+                                </div>
+                            </div>
+                            <div class="product-card-footer">
+                                <div class="price-container">
+                                    <div class="price-display">
+                                        <span class="original-price">999,99€</span>
+                                        <span class="current-price">799,99€</span>
+                                    </div>
+                                    <div class="shipping-and-cart">
+                                        <span class="shipping-tag">Livraison Offerte</span>
+                                        <button class="btn-add-to-cart-icon" title="Ajouter au panier" aria-label="Ajouter au panier">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn btn-gradient btn-buy-now">Acheter Maintenant</button>
+                                    <a href="handpan-10-notes.html" class="btn btn-outline">Voir le Handpan 10 Notes</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card anim-child" data-product-id="p3">
+                    <div class="card-content-wrapper">
+                        <div class="product-image">
+                            <img class="img-default" loading="lazy" src="https://aquaflow.b-cdn.net/handpan/12.png" alt="Kalimba 17 Touches">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-800">Kalimba 17 Touches</h3>
+                            <p class="text-gray-500 mt-2 flex-grow">Idéal pour une pratique nomade, ludique ou quotidienne.</p>
+                            <div class="color-selector-container">
+                                <div class="color-swatches">
+                                    <button class="color-swatch active" style="background-color: #78350f;" data-color="Bois" title="Bois" data-image-src="https://aurapan.com/images/kalimba-17-touches.webp"></button>
+                                    <button class="color-swatch" style="background-color: #166534;" data-color="Vert" title="Vert" data-image-src="https://aurapan.com/images/kalimba-17-touches-green.webp"></button>
+                                    <button class="color-swatch" style="background-color: #1e40af;" data-color="Bleu" title="Bleu" data-image-src="https://aurapan.com/images/kalimba-17-touches-blue.webp"></button>
+                                </div>
+                            </div>
+                            <div class="product-card-footer">
+                               <div class="price-container">
+                                    <div class="price-display">
+                                        <span class="original-price">129,99€</span>
+                                        <span class="current-price">99,99€</span>
+                                    </div>
+                                    <div class="shipping-and-cart">
+                                        <span class="shipping-tag">Livraison Offerte</span>
+                                        <button class="btn-add-to-cart-icon" title="Ajouter au panier" aria-label="Ajouter au panier">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn btn-gradient btn-buy-now">Acheter Maintenant</button>
+                                    <a href="kalimba-17-touches.html" class="btn btn-outline">Voir le Kalimba</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sound-therapy" class="py-20 sm:py-24 bg-gray-900 animate-section overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+                
+                <div class="anim-child order-1 lg:order-2 relative">
+                     <div class="absolute -top-8 -right-8 w-40 h-40 bg-cyan-500/10 rounded-full filter blur-3xl"></div>
+                     <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-blue-500/10 rounded-full filter blur-3xl"></div>
+                    <img src="https://aurapan.com/images/handpan-meditation.webp" 
+                         alt="Personne jouant du handpan pendant une séance de méditation" 
+                         class="rounded-2xl shadow-2xl w-full h-auto object-cover aspect-[4/5] lg:aspect-square relative z-10 border-4 border-gray-700">
+                </div>
+    
+                <div class="anim-child order-2 lg:order-1 text-center lg:text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">
+                        Le Pouvoir des <span class="text-cyan-400">Vibrations</span> et du <span class="text-cyan-400">Son</span>
+                    </h2>
+                    <p class="mt-6 text-lg text-gray-300 leading-relaxed">
+                        Chez Aurapan, nous pensons que chaque son est une porte. Une ouverture vers soi. Un retour à ce qui est simple, direct, essentiel. Nos instruments sont conçus pour créer des espaces de résonance, des instants suspendus entre vibration et silence.
+                    </p>
+                    <p class="mt-4 text-lg text-gray-300 leading-relaxed">
+                        Le handpan, avec ses sons profonds et enveloppants, est particulièrement adapté à la méditation, au yoga ou aux explorations sonores. Ses vibrations résonnent dans tout le corps, favorisant la relaxation et la concentration.
+                    </p>
+                    <p class="mt-4 text-lg text-gray-300 leading-relaxed">
+                        Le kalimba, plus petit et plus léger, est idéal pour une pratique quotidienne ou nomade. Son son cristallin apaise l'esprit et stimule la créativité. Ensemble, ces instruments offrent une palette sonore riche pour accompagner votre bien-être au quotidien.
+                    </p>
+                    <a href="#products" class="btn-primary mt-8 inline-block text-base py-3 px-8 transform hover:scale-105 transition-transform duration-300">
+                        Découvrir Nos Instruments
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-20 bg-gray-50 animate-section">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 anim-child">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Questions Fréquentes</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Trouvez les réponses aux questions les plus posées sur nos instruments.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-6 anim-child">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Les instruments Aurapan conviennent-ils aux débutants ?</span>
+                        <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oui. Nos handpans et kalimbas sont conçus pour être accessibles à tous, y compris sans formation musicale. Ils ne nécessitent ni solfège, ni technique avancée : il suffit de jouer à l'intuition, avec les mains ou les pouces, et de vous laisser guider par le son.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Comment choisir entre un handpan et un kalimba ?</span>
+                        <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Tout dépend de votre envie et de votre usage :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Le <strong>handpan</strong> produit des sons profonds et enveloppants, propices à la méditation, au yoga ou aux explorations sonores.</li>
+                            <li>Le <strong>kalimba</strong>, plus petit et plus léger, est idéal pour une pratique nomade, ludique ou quotidienne.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Quelle est la différence entre un handpan 9, 10 ou 12 notes ?</span>
+                        <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Le nombre de notes influence la variété mélodique :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li><strong>9 notes</strong> : plus minimaliste, idéal pour débuter ou méditer.</li>
+                            <li><strong>10 à 12 notes</strong> : offre plus de possibilités harmoniques, convient à une pratique plus riche ou expressive.</li>
+                        </ul>
+                        <p class="mt-2">Tous nos modèles sont accordés pour que chaque note soit harmonieuse avec les autres.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Comment entretenir un handpan ou un kalimba ?</span>
+                        <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Handpan</strong> : essuyez-le après usage avec un chiffon sec, conservez-le à l'abri de l'humidité. Un léger huilage (type huile de camélia) est recommandé tous les 2 mois.</li>
+                            <li><strong>Kalimba</strong> : évitez les chocs, conservez-le dans sa housse. Nettoyage au chiffon doux uniquement.</li>
+                        </ul>
+                        <p class="mt-2">Chaque instrument est livré avec ses propres consignes d'entretien.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            background-color: white;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            color: #111827;
+            background-color: #f9fafb;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .faq-question:hover {
+            background-color: #f3f4f6;
+        }
+        .faq-arrow {
+            width: 1.25rem;
+            height: 1.25rem;
+            transition: transform 0.2s;
+        }
+        .faq-question[aria-expanded="true"] .faq-arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .faq-answer[aria-hidden="false"] {
+            padding: 1rem 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+    </style>
+
+    <section id="newsletter" class="bg-gray-900 py-20 sm:py-24 animate-section">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center anim-child">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Restez Connecté</h2>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
+                Abonnez-vous à notre newsletter pour recevoir des conseils, des offres exclusives et des inspirations musicales.
+            </p>
+            <form class="max-w-lg mx-auto" onsubmit="return false;">
+                <div class="newsletter-form-group">
+                    <label for="email-address" class="sr-only">Adresse e-mail</label>
+                    <input id="email-address" type="email" placeholder="Votre adresse e-mail" class="newsletter-input" required>
+                    <button type="submit" class="btn-newsletter">S'inscrire</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 text-center lg:text-left">
+                
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center justify-center lg:justify-start space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-1.5 14c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        </svg>
+                        <span class="text-2xl font-bold text-white">Aurapan</span>
+                    </a>
+                    <p>Révolutionner votre pratique musicale avec des instruments intuitifs et harmonieux.</p>
+                </div>
+                <div>
+                    <h2 class="font-semibold text-white tracking-wider uppercase">Entreprise</h2>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="notre-histoire.html" class="footer-link">Découvrez notre histoire</a></li>
+                        <li><a href="contact.html" class="footer-link">Nous contacter</a></li>
+                        <li><a href="suivre-ma-commande.html" class="footer-link">Suivi de commande</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="font-semibold text-white tracking-wider uppercase">Légal</h2>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="politique-de-confidentialité.html" class="footer-link">Politique de Confidentialité</a></li>
+                        <li><a href="conditions-utilisation.html" class="footer-link">Conditions d'Utilisation</a></li>
+                        <li><a href="politique-de-remboursement.html" class="footer-link">Politique de Remboursement</a></li>
+                        <li><a href="expédition-et-livraison.html" class="footer-link">Expédition & Livraison</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="font-semibold text-white tracking-wider uppercase">Connectez-vous</h2>
+                    <div class="flex space-x-4 mt-4 justify-center lg:justify-start">
+                        <a href="https://www.instagram.com/aurapan" target="_blank" rel="noopener" class="social-link" aria-label="Suivez-nous sur Instagram"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M17.5,8A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 17.5,5A1.5,1.5 0 0,1 19,6.5A1.5,1.5 0 0,1 17.5,8Z"></path></svg><span class="sr-only">Aurapan sur Instagram</span></a>
+                        <a href="https://www.tiktok.com/@aurapan" target="_blank" rel="noopener" class="social-link" aria-label="Suivez-nous sur TikTok"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.74-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="sr-only">Aurapan sur TikTok</span></a>
+                        <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="social-link" aria-label="Contactez-nous sur WhatsApp"><svg fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.48 14.38c-.29.83-1.65 1.55-2.29 1.62-.57.06-1.29.06-1.92-.12-1-.29-2.22-.84-3.8-2.39-1.23-1.22-2.13-2.73-2.43-3.25-.3-.52-.02-1.1.23-1.48.21-.31.46-.48.71-.62.2-.12.42-.17.58-.17.16 0 .33 0 .46.03.35.08.54.49.62.67.11.26.17.56.12.86-.06.32-.19.63-.33.86-.15.22-.31.4-.43.51-.13.13-.26.26-.13.51s.52 1.01 1.12 1.59c.78.76 1.55 1.01 1.78 1.13.23.12.37.09.52-.06.18-.18.78-.9 1-1.15.21-.24.42-.26.68-.15.27.11 1.64.77 1.93.91.29.14.48.21.55.33.06.12.06.64-.23 1.47z"/></svg><span class="sr-only">Contact WhatsApp</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 flex flex-col-reverse md:flex-row justify-between items-center text-gray-400">
+                <p class="text-sm mt-3 md:mt-0">&copy; 2025 Aurapan | Tous droits réservés.</p>
+                <div>
+                    <div class="flex items-center justify-center md:justify-end space-x-2.5">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg" alt="Mastercard" class="h-5">
+                        <img src="https://aurapan.com/images/Bancontact-logo.svg" alt="Bancontact" class="h-6">
+                        <img src="https://aurapan.com/images/cartebleu-logo.svg" alt="Carte Bancaire" class="h-5">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" class="h-5">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="cart-logic.js" defer></script>
+    <script src="cookie.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <script>
+        // FAQ functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isExpanded = question.getAttribute('aria-expanded') === 'true';
+                    
+                    // Close all other FAQs
+                    faqQuestions.forEach(q => {
+                        if (q !== question) {
+                            q.setAttribute('aria-expanded', 'false');
+                            q.nextElementSibling.setAttribute('aria-hidden', 'true');
+                        }
+                    });
+                    
+                    // Toggle current FAQ
+                    question.setAttribute('aria-expanded', !isExpanded);
+                    answer.setAttribute('aria-hidden', isExpanded);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

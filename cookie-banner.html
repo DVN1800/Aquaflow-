@@ -1,0 +1,61 @@
+<!-- 
+  This file contains the reusable HTML for the cookie banner and preferences modal.
+  It will be dynamically loaded into every page by the cookie.js script.
+-->
+<div id="cookie-banner" class="cookie-banner">
+    <div class="cookie-content">
+        <p class="cookie-text">
+            Nous utilisons des cookies pour améliorer votre expérience. En continuant, vous acceptez notre <a href="politique-de-cookies.html" class="cookie-link">Politique de Cookies</a>.
+        </p>
+        <div class="cookie-buttons">
+            <button id="cookie-accept" class="cookie-btn cookie-btn-accept">Accepter</button>
+            <button id="cookie-decline" class="cookie-btn cookie-btn-decline">Refuser</button>
+            <button id="cookie-prefs" class="cookie-btn cookie-btn-prefs">Préférences</button>
+        </div>
+    </div>
+</div>
+
+<div id="cookie-prefs-modal" class="cookie-modal-overlay">
+    <div class="cookie-modal-content">
+        <div class="cookie-modal-header">
+            <h3>Préférences de Cookies</h3>
+            <button id="cookie-modal-close" class="cookie-modal-close">&times;</button>
+        </div>
+        <div class="cookie-modal-body">
+            <p>Gérez vos préférences de cookies. Vous pouvez activer ou désactiver les catégories de cookies ci-dessous.</p>
+            <div class="cookie-pref-item">
+                <div class="cookie-pref-text">
+                    <h4>Cookies Strictement Nécessaires</h4>
+                    <p>Ces cookies sont essentiels pour le fonctionnement du site et ne peuvent pas être désactivés.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="cookie-slider round"></span>
+                </label>
+            </div>
+            <div class="cookie-pref-item">
+                <div class="cookie-pref-text">
+                    <h4>Cookies de Performance et d'Analyse</h4>
+                    <p>Ces cookies nous aident à comprendre comment les visiteurs interagissent avec le site.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookie-analytics" checked>
+                    <span class="cookie-slider round"></span>
+                </label>
+            </div>
+            <div class="cookie-pref-item">
+                <div class="cookie-pref-text">
+                    <h4>Cookies de Marketing et de Publicité</h4>
+                    <p>Ces cookies sont utilisés pour vous proposer des publicités plus pertinentes.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookie-marketing" checked>
+                    <span class="cookie-slider round"></span>
+                </label>
+            </div>
+        </div>
+        <div class="cookie-modal-footer">
+            <button id="cookie-save-prefs" class="cookie-btn cookie-btn-accept">Sauvegarder</button>
+        </div>
+    </div>
+</div>
